@@ -1,0 +1,83 @@
+{
+  "theme_and_archetype": "Archetype 4: Swiss & High-Contrast (Dual Environment). Restaurant Mode is strictly Light Mode (Paper White & Obsidian) for clarity in bright indoor environments. Motoboy Mode is strictly Dark Mode (Obsidian & Safety Yellow) for high visibility outdoors, battery saving, and quick glancing while riding.",
+  "colors": {
+    "primary": {
+      "DEFAULT": "#FFB800",
+      "foreground": "#000000",
+      "hover": "#E5A600"
+    },
+    "restaurant_mode": {
+      "background": "#F9FAFB",
+      "foreground": "#0A0A0A",
+      "card": "#FFFFFF",
+      "card_border": "#E5E7EB",
+      "muted": "#F3F4F6",
+      "muted_foreground": "#6B7280"
+    },
+    "motoboy_mode": {
+      "background": "#0A0A0A",
+      "foreground": "#FFFFFF",
+      "card": "#171717",
+      "card_border": "#262626",
+      "muted": "#262626",
+      "muted_foreground": "#A3A3A3"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Outfit, sans-serif",
+      "body": "Outfit, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "rules": {
+      "h1": "text-4xl md:text-5xl font-black tracking-tight",
+      "h2": "text-2xl md:text-3xl font-bold tracking-tight",
+      "button_text": "text-xl font-bold uppercase tracking-wide",
+      "receipt_text": "text-sm md:text-base font-mono uppercase leading-relaxed",
+      "address_highlight": "text-2xl font-black font-mono leading-none"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Massive touch targets. Drivers operate the app with one hand, potentially with gloves. Minimum tap target size must be 64px height.",
+    "buttons": "min-h-[64px] sm:min-h-[72px] w-full rounded-2xl",
+    "inputs": "min-h-[64px] rounded-xl text-lg p-6",
+    "containers": "p-6 sm:p-8 space-y-6 sm:space-y-8"
+  },
+  "surfaces_and_micro_themes": {
+    "restaurant_receipt": "Flat white card (#FFFFFF), sharp 2px solid border (#E5E7EB), no shadow. Optional: use a zig-zag SVG border at the bottom to mimic a torn thermal receipt.",
+    "motoboy_scanner": "Full-screen obsidian (#0A0A0A). Camera viewport takes up upper 60% of screen. A large square reticle with 4px borders in safety yellow (#FFB800).",
+    "navigation": "Bottom floating segmented control or massive distinct buttons on the home screen to pick modes. Keep navigation fixed and always accessible."
+  },
+  "components": {
+    "buttons": "Solid flat colors. No gradients. For primary actions: bg-[#FFB800] text-black. For secondary actions: transparent background with 2px solid border.",
+    "inputs_textareas": "Use Shadcn components but strip out generic rings. Focus state should be a bold 2px solid ring of #FFB800 or #0A0A0A (depending on mode).",
+    "icons": "Use Phosphor Icons (Weight: bold or fill). Size: 32px or larger for primary actions."
+  },
+  "media_urls": {
+    "app_logo": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/87d7ea89-b8f1-49de-a160-1030fa9edfbb/images/5200b67c2b046757c3c9a78197fe3b635525519725045bb419160157ca515085.png",
+      "description": "Minimalist geometric logo for RotaQR, use in the splash screen, header, or mode selection screen."
+    },
+    "onboarding_hero": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/87d7ea89-b8f1-49de-a160-1030fa9edfbb/images/6f82751b6324754b31bfa752b7e6822a1a5d9ee42afc0197c46ee7fcd532d9a5.png",
+      "description": "3D illustration of a floating QR code above a receipt. Use in the welcome/home screen before mode selection."
+    },
+    "empty_state_restaurant": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/87d7ea89-b8f1-49de-a160-1030fa9edfbb/images/3e64ae1af00292a3e8772e0390da99c299926b50fc1e94716a44b517a3a05fdb.png",
+      "description": "Empty state for Restaurant Mode (No print history). Clean light-mode printer icon."
+    },
+    "empty_state_motoboy": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/87d7ea89-b8f1-49de-a160-1030fa9edfbb/images/0df882d7a3a4c144f5ab9775119ea5b8da700ba2b033dfc1377139d62c2dac3d.png",
+      "description": "Empty state for Motoboy Mode (No delivery history). Minimalist dark-mode helmet icon."
+    }
+  },
+  "instructions_to_main_agent": {
+    "framework": "Build as a responsive, mobile-first web app (PWA style) using React JS, Tailwind CSS, and Shadcn UI. Simulate mobile app flows natively in the web.",
+    "language": "All UI text MUST be in Portuguese (Brazil). e.g., 'Restaurante', 'Motoboy', 'Imprimir Rota', 'Escanear QR', 'Histórico'.",
+    "testing_attributes": "CRITICAL: All interactive and key informational elements MUST include a `data-testid` attribute in kebab-case. e.g., `data-testid=\"mode-restaurant-button\"`, `data-testid=\"paste-address-input\"`.",
+    "state_management": "Use standard React state to toggle between 'ModeSelector', 'RestaurantFlow', and 'MotoboyFlow'. Ensure the entire app's root background color shifts (Light/Dark) based on the active mode.",
+    "restaurant_flow": "1. Paste/share order text. 2. Auto-detect/parse address. 3. Show preview of receipt (using JetBrains Mono). 4. Big 'IMPRIMIR' button.",
+    "motoboy_flow": "1. Big 'ESCANEAR QR' button. 2. Show mock scanner (camera viewport). 3. Parse QR and show big buttons 'Abrir Waze' / 'Abrir Google Maps'.",
+    "performance": "Focus on extreme speed. No complex animations. Use instant transitions or extremely snappy micro-interactions."
+  }
+}
